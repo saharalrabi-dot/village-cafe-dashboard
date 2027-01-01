@@ -40,7 +40,7 @@ h1{position:absolute;top:10px;inset-inline-start:12px;margin:0;font-size:22px;li
 #list button.off{display:none}
 #credit{position:absolute;bottom:4px;inset-inline-start:8px;font-size:13px;background:#ffffffcc;border-radius:8px;padding:0 6px}
 #credit a{color:inherit}
-@media(min-width:900px){body{flex-direction:row}#panel{width:340px;order:-1;border-top:0;border-inline-end:2.5px solid var(--ink);padding:18px 0;display:flex;flex-direction:column;gap:8px}#info{height:auto;min-height:150px}#filters{flex-wrap:wrap}#list{flex-direction:column;overflow-y:auto;flex:1}#list button{border-radius:14px;justify-content:flex-start}#stage{order:0}}
+@media(min-width:900px){#panel{position:absolute;inset:0;background:none;border:0;padding:0;pointer-events:none}#panel>*{pointer-events:auto}#list{display:none}#filters{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:0}#info{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:460px;height:auto;padding:14px 16px;background:var(--card);border:2.5px solid var(--ink);border-radius:20px}#info:not(:has(.top)){display:none}}
 #vt{display:flex;align-items:center;gap:10px;margin-top:8px}
 .go-v{flex:none;min-height:44px;border:2.5px solid var(--ink);border-radius:14px;background:var(--acc);color:#fff;font-weight:700;padding:0 14px;display:inline-flex;align-items:center;gap:7px}
 .go-v svg,#res svg{width:20px;height:20px;flex:none}.go-v.mine{background:#fff;color:var(--ink)}.go-v.mine svg{color:var(--acc)}
@@ -52,7 +52,6 @@ dialog .acts{display:flex;gap:8px;margin-top:14px}dialog .acts button{flex:1;min
 dialog input{width:100%;min-height:48px;border:2.5px solid var(--ink);border-radius:14px;font:inherit;padding:0 12px;margin-top:6px}dialog label{font-weight:600}dialog p{margin:8px 0 0;font-size:14px}
 .rk{margin:0;padding:0;list-style:none;display:grid;gap:12px}.rk b{display:flex;justify-content:space-between}.rk i{display:block;height:14px;border-radius:9px;background:var(--acc);border:2px solid var(--ink);min-width:14px}.rk span{font-size:14px}
 .cnt{pointer-events:none}.cnt[hidden]{display:none}#map .cnt text{fill:#fff}
-@media(min-width:900px){#info{min-height:210px!important}}
 /* map */
 .ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #map text{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;fill:var(--ink);text-anchor:middle}
@@ -266,7 +265,7 @@ const size=()=>{const b=$('stage');return[b.clientWidth,b.clientHeight]};
 const zmin=()=>{const[w,h]=size();return Math.min(w/W,h/H)};
 const view=()=>{const[w,h]=size();cam.z=Math.min(2.2,Math.max(zmin(),cam.z));const hx=w/2/cam.z,hy=h/2/cam.z,cl=(v,a,L)=>2*a>L?L/2:Math.max(a,Math.min(L-a,v));cam.x=cl(cam.x,hx,W);cam.y=cl(cam.y,hy,H);$('w').setAttribute('transform',`translate(${w/2-cam.x*cam.z} ${h/2-cam.y*cam.z}) scale(${cam.z})`)};
 const zoomAt=(f,cx,cy)=>{const[w,h]=size(),wx=cam.x+(cx-w/2)/cam.z,wy=cam.y+(cy-h/2)/cam.z;cam.z=Math.min(2.2,Math.max(zmin(),cam.z*f));cam.x=wx-(cx-w/2)/cam.z;cam.y=wy-(cy-h/2)/cam.z;view()};
-const base=()=>Math.max(.5,Math.min(.72,size()[0]/1300));
+const base=()=>Math.max(.5,Math.min(.9,size()[0]/1300));
 
 /* ===== المشي ===== */
 let walk=null,sel=null;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
